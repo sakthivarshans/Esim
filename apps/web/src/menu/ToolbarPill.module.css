@@ -1,0 +1,40 @@
+.pill {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 4px;
+  gap: 2px;
+  background: #f6f7f9;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-raised);
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+
+.iconButton:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(20, 30, 50, 0.05);
+}
+
+.iconButton:active:not(:disabled) {
+  background: rgba(20, 30, 50, 0.1);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.iconButton:disabled {
+  color: var(--border-strong);
+  opacity: 0.8;
+}
