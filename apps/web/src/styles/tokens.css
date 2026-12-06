@@ -1,0 +1,43 @@
+:root {
+  --bg-app: #E9ECEF;
+  --bg-panel: #F3F4F6;
+  --bg-tile: #FFFFFF;
+  --bg-editor: #1F2327;
+  --bg-serial: #FFFFFF;
+  --border: #DEE1E6;
+  --border-strong: #CBD0D7;
+  --text: #2A2F36;
+  --text-muted: #6B7280;
+  --text-editor: #D6DAE0;
+  --accent: #2F6BFF;
+  --accent-ink: #1F4FD8;
+  --accent-soft: #E6EEFF;
+
+  --sig-1: #2F6BFF;
+  --sig-2: #F2884B;
+  --sig-3: #2FB67C;
+  --sig-4: #E8618C;
+  --sig-5: #8B5CF6;
+  --sig-6: #E3B341;
+  --sig-7: #14B8C4;
+  --sig-8: #E5484D;
+
+  --sig-1-ink: #1f4fd8;
+  --sig-2-ink: #a9501c;
+  --sig-3-ink: #177a52;
+  --sig-4-ink: #b23a66;
+  --sig-5-ink: #6a3fd1;
+  --sig-6-ink: #856509;
+  --sig-7-ink: #0b7c86;
+  --sig-8-ink: #b32b2f;
+
+  --r-tile: 8px;
+  --r-panel: 16px;
+  --r-editor: 12px;
+  --r-pill: 999px;
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(20, 30, 50, 0.06);
+  --shadow-inset: inset 0 1px 3px rgba(20, 30, 50, 0.06);
+
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
