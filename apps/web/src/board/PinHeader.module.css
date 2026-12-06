@@ -1,0 +1,9 @@
+.hit {
+  fill: transparent;
+  cursor: pointer;
+  transition: fill 120ms ease;
+}
+
+.hit:hover {
+  fill: rgba(47, 107, 255, 0.16);
+}
