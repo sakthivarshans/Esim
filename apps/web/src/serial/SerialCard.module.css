@@ -1,0 +1,124 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.expanded {
+  height: 244px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 14px;
+  background: var(--bg-serial);
+  border-radius: 10px;
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  gap: 12px;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--border);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  border-radius: 4px;
+  padding: 2px 0;
+}
+
+.line:hover {
+  color: var(--accent-ink);
+}
+
+.line:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+
+.input {
+  width: 90px;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.input:focus {
+  border-color: var(--accent-ink);
+}
+
+.send {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: var(--accent-ink);
+  border: 1px solid var(--border);
+}
+
+.send:hover {
+  background: var(--accent-soft);
+}
+
+.baud {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.chevron:hover {
+  background: rgba(20, 30, 50, 0.05);
+}
+
+.log {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-serial);
+  border-radius: 10px;
+  box-shadow: var(--shadow-raised);
+  padding: 8px 14px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  scrollbar-width: thin;
+}
+
+.logLine {
+  line-height: 18px;
+}
