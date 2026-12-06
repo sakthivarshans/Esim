@@ -1,0 +1,117 @@
+.boardPanel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-panel);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-inset), 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.topStrip {
+  display: flex;
+  gap: 8px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.topSide {
+  width: 96px;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.topCenter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.busCell {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.middle {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.leftCol,
+.rightCol {
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.centerCell {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottomStrip {
+  display: flex;
+  gap: 8px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.bottomSide {
+  width: 96px;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.bottomCenter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.bottomCell {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bottomRight {
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.meterCell {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Children fill their grid cells */
+.topSide > *,
+.topCenter > * > *,
+.leftCol > *,
+.rightCol > *,
+.bottomSide > *,
+.bottomCenter > * > *,
+.meterCell > * {
+  height: 100%;
+}
