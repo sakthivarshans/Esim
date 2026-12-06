@@ -1,0 +1,24 @@
+.menuBar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  gap: 8px;
+}
+
+.menuPill {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 6px;
+  background: #f6f7f9;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-raised);
+}
+
+.toolbars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
