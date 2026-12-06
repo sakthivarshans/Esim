@@ -1,0 +1,265 @@
+/* Shared part body styles */
+
+.indicator {
+  height: 24px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  transition: background 80ms ease, color 80ms ease;
+}
+
+.indicatorOff {
+  background: #ffffff;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.indicatorOn {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: rgba(47, 107, 255, 0.25);
+}
+
+.indicator:hover {
+  border-color: var(--border-strong);
+}
+
+.modeRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+  height: 16px;
+}
+
+.modeBtn {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.modeBtn:hover {
+  background: rgba(20, 30, 50, 0.05);
+}
+
+.modeActive {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.graphic {
+  display: block;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.freq {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Numeric editable field */
+.fieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fieldInput {
+  width: 54px;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: right;
+  color: var(--text);
+  background: transparent;
+}
+
+.fieldInput:hover {
+  border-color: var(--border);
+}
+
+.fieldInput:focus {
+  border-color: var(--accent-ink);
+  outline: none;
+}
+
+.fieldUnit {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Serial chips */
+.chipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.chipLabel {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 15px;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text);
+  background: #fbfcfd;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.baudSelect {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 0 2px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+  background: #fbfcfd;
+}
+
+/* Waveform icons */
+.waveRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.waveBtn {
+  width: 20px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.waveBtn:hover {
+  background: rgba(20, 30, 50, 0.05);
+}
+
+.waveActive {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+/* Meter bars */
+.meterWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+
+.meterTrack {
+  position: relative;
+  flex: 1;
+  width: 12px;
+  min-height: 24px;
+  background: #eef0f3;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meterFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent);
+  transition: height 120ms ease;
+}
+
+.meterTop {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.meterBottom {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+/* Servo / motor graphics */
+.rowSplit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.rowSplitMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.angle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.spin {
+  transform-origin: center;
+  animation: spinslow 2.4s linear infinite;
+}
+
+@keyframes spinslow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
