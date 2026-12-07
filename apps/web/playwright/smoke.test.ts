@@ -4,7 +4,9 @@ const errors: string[] = [];
 
 function watch(page: Page) {
   page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
+    if (msg.type() === 'error' || msg.type() === 'warning') {
+      errors.push(`${msg.type()}: ${msg.text()}`);
+    }
   });
   page.on('pageerror', (err) => errors.push(String(err)));
 }
@@ -43,7 +45,7 @@ test('layout shell renders all regions', async ({ page }) => {
   // Demo connection lines are drawn from the demo pins.
   await expect(page.locator('svg path[stroke-width="1.1"]')).toHaveCount(11);
 
-  await page.screenshot({ path: 'artifacts/phase1-1440.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/workspace-1440.png', fullPage: false });
 });
 
 test('menus open and close', async ({ page }) => {
@@ -107,14 +109,14 @@ test('small screens show the laptop hint banner', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto('/');
   await expect(page.getByText('Best on a laptop or larger screen')).toBeVisible();
-  await page.screenshot({ path: 'artifacts/phase1-1100-banner.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/workspace-1100-banner.png', fullPage: false });
 });
 
 test('renders at 1280x800', async ({ page }) => {
   watch(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  await page.screenshot({ path: 'artifacts/phase1-1280.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/workspace-1280.png', fullPage: false });
   const scrollWidth = await page.evaluate(() => document.body.scrollWidth);
   expect(scrollWidth).toBeLessThanOrEqual(1280);
   await expect(page.getByText('Best on a laptop or larger screen')).toBeHidden();
@@ -124,7 +126,7 @@ test('renders at 1920x1080', async ({ page }) => {
   watch(page);
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/');
-  await page.screenshot({ path: 'artifacts/phase1-1920.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/workspace-1920.png', fullPage: false });
   const scrollWidth = await page.evaluate(() => document.body.scrollWidth);
   expect(scrollWidth).toBeLessThanOrEqual(1920);
 });
