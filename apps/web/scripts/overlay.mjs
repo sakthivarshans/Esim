@@ -10,8 +10,8 @@ const repoRoot = resolve(webRoot, '..', '..');
 const referencePath = process.argv[2]
   ? resolve(process.argv[2])
   : resolve(repoRoot, 'reference', 'ui-reference.png');
-const shotPath = resolve(webRoot, 'artifacts', 'phase1-1440.png');
-const outPath = resolve(webRoot, 'artifacts', 'phase1-overlay.png');
+const shotPath = resolve(webRoot, 'artifacts', 'workspace-1440.png');
+const outPath = resolve(webRoot, 'artifacts', 'workspace-overlay.png');
 
 if (!existsSync(referencePath)) {
   console.error(
