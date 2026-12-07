@@ -1,0 +1,8 @@
+/tmp/cchWFsDn.ltrans0.ltrans.o: In function `main':
+/var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp:43: undefined reference to `setup'
+collect2: error: ld returned 1 exit status
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

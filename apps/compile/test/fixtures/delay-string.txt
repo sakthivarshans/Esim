@@ -1,0 +1,13 @@
+/tmp/cap/delay-string/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/delay-string/sketch/sketch.ino:6:15: warning: invalid conversion from 'const char*' to 'long unsigned int' [-fpermissive]
+   delay("1000");
+               ^
+In file included from /var/cache/arduino/sketches/F2489E5D7CD658A35D76D676B52ED0CC/sketch/sketch.ino.cpp:1:0:
+/var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6/cores/arduino/Arduino.h:143:6: note:   initializing argument 1 of 'void delay(long unsigned int)'
+ void delay(unsigned long ms);
+      ^~~~~
+Sketch uses 738 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 15 bytes (0%) of dynamic memory, leaving 2033 bytes for local variables. Maximum is 2048 bytes.
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6

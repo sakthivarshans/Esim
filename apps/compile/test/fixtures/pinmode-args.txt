@@ -1,0 +1,13 @@
+/tmp/cap/pinmode-args/sketch/sketch.ino: In function 'void setup()':
+/tmp/cap/pinmode-args/sketch/sketch.ino:2:13: error: too few arguments to function 'void pinMode(uint8_t, uint8_t)'
+   pinMode(13);
+             ^
+In file included from /var/cache/arduino/sketches/940A46F0E19BBEC7E7BDEDD22BAE752B/sketch/sketch.ino.cpp:1:0:
+/var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6/cores/arduino/Arduino.h:134:6: note: declared here
+ void pinMode(uint8_t pin, uint8_t mode);
+      ^~~~~~~
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

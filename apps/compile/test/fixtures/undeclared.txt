@@ -1,0 +1,13 @@
+/tmp/cap/undeclared/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/undeclared/sketch/sketch.ino:6:16: error: 'ledPin' was not declared in this scope
+   digitalWrite(ledPin, HIGH);
+                ^~~~~~
+/tmp/cap/undeclared/sketch/sketch.ino:6:16: note: suggested alternative: 'ldiv'
+   digitalWrite(ledPin, HIGH);
+                ^~~~~~
+                ldiv
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

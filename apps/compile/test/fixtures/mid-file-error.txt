@@ -1,0 +1,9 @@
+/tmp/cap/mid-file-error/sketch/sketch.ino: In function 'void middle()':
+/tmp/cap/mid-file-error/sketch/sketch.ino:13:16: error: 'undefinedPin' was not declared in this scope
+   digitalWrite(undefinedPin, HIGH);
+                ^~~~~~~~~~~~
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

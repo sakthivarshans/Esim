@@ -1,0 +1,13 @@
+/tmp/cap/servo-error/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/servo-error/sketch/sketch.ino:10:7: error: 'class Servo' has no member named 'writeTo'; did you mean 'write'?
+   arm.writeTo(90);
+       ^~~~~~~
+       write
+
+
+Used library Version Path
+Servo        1.3.0   /var/lib/arduino/user/libraries/Servo
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

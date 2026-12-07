@@ -1,0 +1,9 @@
+/tmp/cap/overflow/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/overflow/sketch/sketch.ino:6:21: warning: integer overflow in expression [-Woverflow]
+   int total = 30000 * 30000;
+               ~~~~~~^~~~~~~
+Sketch uses 726 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6

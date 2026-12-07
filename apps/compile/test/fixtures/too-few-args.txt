@@ -1,0 +1,13 @@
+/tmp/cap/too-few-args/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/too-few-args/sketch/sketch.ino:6:18: error: too few arguments to function 'void digitalWrite(uint8_t, uint8_t)'
+   digitalWrite(13);
+                  ^
+In file included from /var/cache/arduino/sketches/65918702D07C8BDD7A38D1011CBB0F7A/sketch/sketch.ino.cpp:1:0:
+/var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6/cores/arduino/Arduino.h:135:6: note: declared here
+ void digitalWrite(uint8_t pin, uint8_t val);
+      ^~~~~~~~~~~~
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

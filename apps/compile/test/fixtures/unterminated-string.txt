@@ -1,0 +1,15 @@
+/tmp/cap/unterminated-string/sketch/sketch.ino:6:18: warning: missing terminating " character
+   Serial.println("unterminated);
+                  ^
+/tmp/cap/unterminated-string/sketch/sketch.ino:6:18: error: missing terminating " character
+   Serial.println("unterminated);
+                  ^~~~~~~~~~~~~~~
+/tmp/cap/unterminated-string/sketch/sketch.ino: In function 'void loop()':
+/tmp/cap/unterminated-string/sketch/sketch.ino:7:13: error: expected ')' before ';' token
+   delay(500);
+             ^
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1

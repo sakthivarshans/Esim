@@ -1,0 +1,11 @@
+/tmp/cap/redefinition/sketch/sketch.ino:2:5: error: redefinition of 'int value'
+ int value = 2;
+     ^~~~~
+/tmp/cap/redefinition/sketch/sketch.ino:1:5: note: 'int value' previously defined here
+ int value = 1;
+     ^~~~~
+
+
+Used platform Version Path
+arduino:avr   1.8.6   /var/lib/arduino/data/packages/arduino/hardware/avr/1.8.6
+Error during build: exit status 1
