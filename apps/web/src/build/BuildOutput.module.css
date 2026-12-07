@@ -1,0 +1,286 @@
+.drawer {
+  flex-shrink: 0;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-tile);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+  transition: height 120ms ease;
+}
+
+.open {
+  height: 220px;
+}
+
+.bar {
+  flex-shrink: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 10px;
+}
+
+.status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  border-radius: 5px;
+  text-align: left;
+}
+
+.status:hover {
+  background: rgba(20, 30, 50, 0.04);
+}
+
+.status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.stateDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stateIdle {
+  background: #9aa3ad;
+}
+
+.stateStale {
+  background: var(--sig-6);
+}
+
+.stateSuccess {
+  background: var(--sig-3);
+}
+
+.stateFailed {
+  background: var(--sig-8);
+}
+
+.stateCompiling {
+  background: var(--accent);
+}
+
+.statusText {
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusFailed {
+  color: var(--sig-8-ink);
+}
+
+.statusWarningOnly {
+  color: var(--sig-6-ink);
+}
+
+.barsRow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 22px;
+  padding: 0 10px;
+  border-top: 1px solid var(--border);
+}
+
+.barsRow[hidden] {
+  display: none;
+}
+
+.barsEmpty {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.barGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.barLabel {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.barTrack {
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  transition: width 160ms ease;
+}
+
+.barOk {
+  background: var(--sig-3);
+}
+
+.barAmber {
+  background: var(--sig-6);
+}
+
+.barRed {
+  background: var(--sig-8);
+}
+
+.barPct {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  min-width: 26px;
+}
+
+.action {
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.action:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+
+.chevron:hover {
+  color: var(--text);
+  background: rgba(20, 30, 50, 0.05);
+}
+
+.chevron:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 30, 50, 0.18) transparent;
+}
+
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: rgba(20, 30, 50, 0.18);
+  border-radius: 3px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 5px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+}
+
+.row:hover {
+  background: rgba(47, 107, 255, 0.07);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.severityDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.severityError {
+  background: var(--sig-8);
+}
+
+.severityWarning {
+  background: var(--sig-6);
+}
+
+.location {
+  color: var(--text-muted);
+  min-width: 42px;
+  flex-shrink: 0;
+}
+
+.message {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  display: block;
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+}
+
+.empty {
+  margin: 0;
+  padding: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
