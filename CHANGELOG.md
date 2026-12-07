@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Phase 2 (compile service + editor integration)
+- `apps/compile`: Fastify service with zod-validated env, structured pino logs and a shared error shape
+- Real `arduino-cli` 1.1.1 with `arduino:avr` 1.8.6 and `Servo` 1.3.0 baked into a Node 20 image; compiles offline
+- Pipeline: validate → include allowlist → hash → LRU/disk cache → rate limit → single-flight → bounded queue → compile → parse → cleanup
+- GCC diagnostic parser with exact lines, path scrubbing, 12 friendly hints, setup/loop and linker-overflow messages
+- `POST /api/compile`, `GET /health`, `GET /version`; 400/413/422/429/503/504 with Retry-After where it applies
+- Hardened compose: read-only root, tmpfs jobs, 1.5 CPU / 1 GB, all caps dropped, non-root, persistent build cache
+- Web: Monaco editor with Arduino language, completion, hover, signature help and snippets
+- Error markers, red line tint, far-right error dots; Build Output drawer with status text, diagnostics and memory bars
+- Compile button + status dot, `Execute → Compile`, `File → Reset sketch`, `Ctrl+B`, `F8`/`Shift+F8`, `Esc`
+- Build state machine: `idle → compiling → success|failed|error`, `success → stale` on edit, HEX cleared on every new build
+- Unit tests (187 compile, 36 web), integration and security suites against the real compiler, Playwright flows, load script
+- `docs/LOAD_TEST.md`: measured 2 cold compiles/s and 2 558 cache-hit req/s per instance, sized to 6 instances for 1000 students
+
 ### Phase 1 (UI rebuild)
 - Page shell rebuilt with CSS Grid: menu pill strip, code column, board panel
 - Design tokens replaced with the rebuild palette, radii, shadows and 8 signal colours with accessible ink variants

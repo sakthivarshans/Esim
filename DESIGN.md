@@ -135,3 +135,53 @@ absolutely positioned inside its centre cell.
 - Designed at 1440×900; verified at 1280×800 and 1920×1080
 - Below 1280px the layout keeps its 1280px minimum and shows the pill
   "Best on a laptop or larger screen"
+
+## 6. Compile and diagnostics (Phase 2)
+
+### Code editor
+
+The panel keeps the Phase 1 dark surface (`--bg-editor`), 12px JetBrains Mono
+and 18px line height. Monaco supplies the text; the gutter stays 42px wide with
+line numbers, and the glyph margin stays off.
+
+| Diagnostic | Treatment |
+|-----------|-----------|
+| Error | `rgba(229, 72, 77, 0.12)` full-line tint, 6px red dot at the far right edge, red squiggle from the marker |
+| Warning | 6px amber dot at the far right edge, amber squiggle; no line tint |
+
+Markers clear on a new compile and on any edit that touches their line. Hovering
+a marker shows the message followed by the friendly hint.
+
+### Build Output drawer
+
+| State | Height | Content |
+|-------|--------|---------|
+| Collapsed | 28px | 6px state dot, one-line status, Copy, chevron |
+| Expanded | 220px | the same bar, a memory-usage row, and a monospace diagnostics list |
+
+The drawer sits between the code panel and the serial card and expands upward
+over 120ms. At 1280×800 the serial card stays fully visible in both states.
+
+Status text:
+
+| Status | Text |
+|--------|------|
+| `idle` | `Not compiled` |
+| `compiling` | `Compiling…` |
+| `success` | `Compiled · 924 bytes (2%) flash · 9 bytes (0%) RAM` (plus `· cached`) |
+| `failed` | `2 errors, 1 warning` |
+| `stale` | `Code changed since last build` |
+| `error` | the human message, e.g. `Cannot reach the compile server. Check your connection.` |
+
+State dot colours: grey idle, amber stale, green success, red failed/error,
+accent blue while compiling. The same dot appears at the bottom-right of the
+Compile button.
+
+Memory bars are 56×4px. Green up to 80%, amber above 80%, red above 95%.
+
+### Compile button
+
+A check-mark icon heads the run-group pill, tooltip `Compile  Ctrl+B`. While a
+build runs the icon is replaced by a 12px CSS spinner and the button stays
+clickable: a second press cancels the first build and starts a new one.
+

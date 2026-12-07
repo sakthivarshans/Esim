@@ -5,44 +5,45 @@ of Wokwi and Tinkercad Circuits. The target experience: write Arduino C++ in the
 wire virtual parts to Uno pins, press Run, and watch the real compiled firmware drive
 LEDs, buttons, pots, servos, motors, serial, I2C and SPI.
 
-> **Phase 1 (UI rebuild) is complete.** The workspace, 25-part board layout, menus,
-> editor and serial monitor are implemented and covered by Playwright smoke tests.
-> Simulation, compilation and exports are the next phase.
+> **Phase 2 (compile service + editor integration) is complete.** Students write Arduino
+> code in a Monaco editor, press Compile, and get either a valid Intel HEX with memory
+> stats or precise errors on the correct lines. Firmware execution is Phase 3.
 
 ## Repository layout
 
 ```
-apps/web       Vite + React + TypeScript UI (Zustand, CSS Modules)
-apps/compile   Stateless sketch compile service (arduino-cli wrapper)
+apps/web       Vite + React + TypeScript UI (Monaco, Zustand, CSS Modules)
+apps/compile   Fastify compile service wrapping a pinned arduino-cli toolchain
 reference/     Reference screenshot slot for visual comparison
+docs/          COMPILE_API.md, OPERATIONS.md, LOAD_TEST.md
 SPEC.md        Product specification and build phases
 DESIGN.md      Design tokens and component specifications
 DECISIONS.md   Ambiguity log for phase decisions
 ```
 
-## Run the UI
+## Run everything
 
 ```bash
-npm install          # installs both workspaces
-npm run dev          # starts apps/web on http://localhost:5173
+npm install                       # installs both workspaces
+docker compose up --build         # compile service on http://localhost:8787
+npm run dev                       # UI on http://localhost:5173 (proxies /api)
 ```
 
-Or from the app folder:
-
-```bash
-cd apps/web
-npm run dev
-```
+`npm run dev:compile` runs the service on the host instead, if `arduino-cli` is
+installed. The full image is the supported path: the toolchain is baked in and
+the container compiles with no network access.
 
 ## Verify
 
 ```bash
-cd apps/web
-npm run typecheck    # strict TypeScript
-npm run lint         # ESLint
-npm run test:unit    # Vitest
-npm run test:e2e     # Playwright smoke suite (also writes artifacts/)
-npm run build        # production bundle
+npm run typecheck                 # both workspaces, strict
+npm run lint                      # both workspaces
+npm run test:unit                 # Vitest, no Docker
+npm run test:int                  # real arduino-cli in Docker (19 cases)
+npm run test:security             # HTTP hardening and limits (15 cases)
+npm run test:load                 # load scenarios A/B/C under the 1.5 CPU cap
+npm run test:e2e                  # Playwright; starts the compile service itself
+npm run test                      # unit + integration + e2e
 ```
 
 Screenshots land in `apps/web/artifacts/`. To compare against the design reference,
@@ -51,8 +52,10 @@ place the supplied `ui-reference.png` at `reference/ui-reference.png` and run
 
 ## Status
 
-- Phase 1: UI shell, menu bar, editor, serial monitor, Uno SVG, 25 tiles, pin pickers,
-  demo wiring, responsive 1280/1440/1920 layout.
-- Next: sketch compilation, AVR simulation in a Web Worker, live signals and exports.
+- Phase 1: UI shell, menu bar, 25-tile board, pin pickers, demo wiring, responsive layout.
+- Phase 2: real offline compilation, Monaco editor with Arduino completion and live
+  diagnostics, Build Output drawer with memory usage, compile shortcuts, build cache,
+  hardened container, unit/integration/security/load/e2e coverage.
+- Next: AVR simulation in a Web Worker, live signals and exports.
 
 See `SPEC.md` for the full phase plan and acceptance tests.
