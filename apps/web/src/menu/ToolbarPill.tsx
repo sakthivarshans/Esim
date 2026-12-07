@@ -19,9 +19,10 @@ interface IconButtonProps {
   title: string;
   disabled?: boolean;
   onClick?: () => void;
+  'aria-busy'?: boolean;
 }
 
-export function IconButton({ children, title, disabled, onClick }: IconButtonProps) {
+export function IconButton({ children, title, disabled, onClick, ...rest }: IconButtonProps) {
   return (
     <button
       type="button"
@@ -30,6 +31,7 @@ export function IconButton({ children, title, disabled, onClick }: IconButtonPro
       aria-label={title}
       disabled={disabled}
       onClick={onClick}
+      aria-busy={rest['aria-busy']}
     >
       {children}
     </button>

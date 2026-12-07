@@ -22,6 +22,7 @@ export const MENUS: MenuDef[] = [
       { label: 'New', shortcut: 'Ctrl+N', comingSoon: true },
       { label: 'Open…', shortcut: 'Ctrl+O', comingSoon: true },
       { label: 'Save', shortcut: 'Ctrl+S', comingSoon: true },
+      { label: 'Reset sketch', action: 'reset-sketch' },
       {
         label: 'Export',
         children: [
@@ -44,6 +45,7 @@ export const MENUS: MenuDef[] = [
   {
     name: 'Execute',
     items: [
+      { label: 'Compile', shortcut: 'Ctrl+B', action: 'compile' },
       { label: 'Run', shortcut: 'Ctrl+R', comingSoon: true },
       { label: 'Pause', shortcut: 'Ctrl+P', comingSoon: true },
       { label: 'Stop', shortcut: 'Ctrl+.', comingSoon: true },

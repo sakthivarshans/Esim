@@ -22,3 +22,62 @@
   gap: 8px;
   margin-left: auto;
 }
+
+.compileWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* 6 px build-state dot at the bottom-right of the Compile button. */
+.statusDot {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid #f6f7f9;
+  pointer-events: none;
+}
+
+.dotIdle {
+  background: #9aa3ad;
+}
+
+.dotStale {
+  background: var(--sig-6);
+}
+
+.dotSuccess {
+  background: var(--sig-3);
+}
+
+.dotFailed {
+  background: var(--sig-8);
+}
+
+.dotCompiling {
+  background: var(--accent);
+}
+
+.spinner {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(47, 107, 255, 0.25);
+  border-top-color: var(--accent);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

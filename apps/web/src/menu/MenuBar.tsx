@@ -2,6 +2,9 @@ import styles from './MenuBar.module.css';
 import Menu, { MENUS } from './Menu';
 import ToolbarPill, { IconButton } from './ToolbarPill';
 import { useUIStore } from '../state/store';
+import { useBuildStore, type BuildStatus } from '../state/buildStore';
+import { useDialogStore } from '../state/dialogStore';
+import { startCompile } from '../build/compileAction';
 import {
   IconUndo,
   IconRedo,
@@ -14,15 +17,55 @@ import {
   IconDownload,
   IconUp,
   IconDown,
+  IconCompile,
 } from './icons';
+
+function dotClass(status: BuildStatus): string {
+  switch (status) {
+    case 'compiling':
+      return styles.dotCompiling;
+    case 'success':
+      return styles.dotSuccess;
+    case 'stale':
+      return styles.dotStale;
+    case 'failed':
+    case 'error':
+      return styles.dotFailed;
+    default:
+      return styles.dotIdle;
+  }
+}
+
+/** Compile lives at the head of the run-group pill, with a build-state dot. */
+function CompileButton() {
+  const status = useBuildStore((state) => state.status);
+  const compiling = status === 'compiling';
+
+  return (
+    <div className={styles.compileWrap}>
+      <IconButton title="Compile  Ctrl+B" onClick={startCompile} aria-busy={compiling}>
+        {compiling ? <span className={styles.spinner} aria-hidden="true" /> : <IconCompile />}
+      </IconButton>
+      <span
+        className={`${styles.statusDot} ${dotClass(status)}`}
+        data-testid="build-status-dot"
+        title={`Build status: ${status}`}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
 export default function MenuBar() {
   const menuOpen = useUIStore((s) => s.menuOpen);
   const setMenuOpen = useUIStore((s) => s.setMenuOpen);
   const toggleSerialExpanded = useUIStore((s) => s.toggleSerialExpanded);
+  const openReset = useDialogStore((s) => s.openReset);
 
   const onAction = (action: string) => {
     if (action === 'toggle-serial') toggleSerialExpanded();
+    if (action === 'compile') startCompile();
+    if (action === 'reset-sketch') openReset();
     setMenuOpen(null);
   };
 
@@ -51,7 +94,8 @@ export default function MenuBar() {
           </IconButton>
         </ToolbarPill>
 
-        <ToolbarPill label="Execution controls">
+        <ToolbarPill label="Run controls">
+          <CompileButton />
           <IconButton title="Step in (F11)" disabled>
             <IconStepIn />
           </IconButton>
