@@ -19,5 +19,12 @@ export default defineConfig({
   server: {
     port: 5173,
     open: true,
+    proxy: {
+      // The compile service runs separately (npm run dev:compile or Docker).
+      '/api': {
+        target: 'http://localhost:8787',
+        changeOrigin: false,
+      },
+    },
   },
 });
