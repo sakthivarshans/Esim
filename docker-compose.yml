@@ -1,0 +1,84 @@
+# WorkBench compile service.
+#
+# Hardened defaults for an endpoint that faces students directly:
+#   - read-only root filesystem, only two writable paths (tmpfs + cache volume)
+#   - all Linux capabilities dropped, no-new-privileges
+#   - 1.5 CPU and 1 GB per instance
+#   - no egress is required at runtime; the toolchain is baked into the image
+#
+#   docker compose up --build
+#   docker compose run --rm --entrypoint sh compile
+#   docker compose run --rm compile node dist/cli.js /dev/stdin < sketch.ino
+
+services:
+  compile:
+    build:
+      context: ./apps/compile
+      args:
+        ARDUINO_CLI_VERSION: "1.1.1"
+        AVR_CORE_VERSION: "1.8.6"
+    image: workbench-compile:0.2.0
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      LOG_LEVEL: "info"
+      COMPILE_CONCURRENCY: "2"
+      MAX_QUEUE: "100"
+      COMPILE_TIMEOUT_MS: "15000"
+      RATE_LIMIT_PER_MIN: "30"
+      RATE_LIMIT_MISS_PER_MIN: "12"
+      ALLOWED_ORIGIN: "http://localhost:5173"
+      TRUST_PROXY: "false"
+      CACHE_DIR: "/var/cache/workbench"
+      BUILD_CACHE_DIR: "/var/cache/arduino"
+      JOB_DIR: "/tmp/jobs"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /tmp/jobs:size=256m,mode=1777
+    volumes:
+      - build-cache:/var/cache/arduino
+      - result-cache:/var/cache/workbench
+    cpus: 1.5
+    mem_limit: 1g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    restart: unless-stopped
+
+  # Integration, security and load runs. This target keeps the real toolchain
+  # but is not hardened for the internet: vitest writes a temp file next to its
+  # config, so /app must stay writable here. The shipped `compile` service above
+  # is the read-only one.
+  compile-test:
+    build:
+      context: ./apps/compile
+      target: test
+      args:
+        ARDUINO_CLI_VERSION: "1.1.1"
+        AVR_CORE_VERSION: "1.8.6"
+    image: workbench-compile:test
+    environment:
+      ARDUINO_CLI_VERSION: "1.1.1"
+      AVR_CORE_VERSION: "1.8.6"
+      LOG_LEVEL: "silent"
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    volumes:
+      - ./apps/compile/test:/app/test:ro
+      - ./apps/compile/load:/app/load:ro
+    cpus: 1.5
+    mem_limit: 1g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    profiles: ["test"]
+
+volumes:
+  build-cache:
+  result-cache:
+

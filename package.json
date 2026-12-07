@@ -4,10 +4,16 @@
   "workspaces": ["apps/web", "apps/compile"],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
+    "dev:compile": "npm run dev --workspace=apps/compile",
     "build": "npm run build --workspaces",
-    "typecheck": "tsc --noEmit -p apps/web/tsconfig.json",
-    "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "typecheck": "npm run typecheck --workspace=apps/web && npm run typecheck --workspace=apps/compile",
+    "lint": "npm run lint --workspace=apps/web && npm run lint --workspace=apps/compile",
+    "test": "npm run test:unit && npm run test:int && npm run test:e2e",
+    "test:unit": "npm run test:unit --workspace=apps/web && npm run test:unit --workspace=apps/compile",
+    "test:int": "docker compose --profile test run --rm compile-test npx vitest run test/integration",
+    "test:security": "docker compose --profile test run --rm compile-test npx vitest run test/security",
+    "test:load": "docker compose --profile test run --rm compile-test node load/run.mjs",
+    "test:e2e": "npm run test:e2e --workspace=apps/web"
   },
   "devDependencies": {
     "typescript": "^5.5.0",
